@@ -70,7 +70,21 @@ classdef qCLS <handle
             
             alpha = qcls.calc_alpha(freq, kfreqs, phi);
             p_chance = (qcls.par.Ncategories-1:-1:1)'/qcls.par.Ncategories;
-            p = qcls.par.lambda*p_chance + (1-qcls.par.lambda)./(1+exp(-qcls.par.beta.*(lev-alpha)));
+            b = qcls.beta_of(phi);
+            p = qcls.par.lambda*p_chance + (1-qcls.par.lambda)./(1+exp(-b.*(lev-alpha)));
+        end
+
+        % The slope in use for a given parameter vector. With par.fit_beta
+        % false this returns the fixed constant and phi is untouched, which
+        % is the original behavior exactly. With it true the slope is the
+        % last element of phi, held in log units so that it stays positive
+        % under a Kalman update that assumes a Gaussian posterior.
+        function b = beta_of(qcls, phi)
+            if (isfield(qcls.par,'fit_beta') && qcls.par.fit_beta)
+                b = exp(phi(end));
+            else
+                b = qcls.par.beta;
+            end
         end
         
         % Jacobian
@@ -114,7 +128,23 @@ classdef qCLS <handle
                 qcls.models(imodel).kfreqs = xn(imodel,:)';
 %                 qcls.models(imodel).phi = repmat(qcls.par.phi_prior_mu, 1, qcls.par.kfreqs)';         %the mean of the posterior parameter distribution
                 qcls.models(imodel).phi = reshape(qcls.par.phi_prior_mu(xn(imodel,:),:)',[],1);
-                qcls.models(imodel).P = diag(repmat(qcls.par.phi_prior_std, 1, qcls.par.kfreqs).^2); %the covariance matrix of the posterior parameter distribution
+                % phi_prior_std may be 1x3, the same width at every frequency,
+                % or Nfreqs x 3 so a frequency whose prior is better informed
+                % can be given a tighter one. A 1x3 vector behaves exactly as
+                % before.
+                if (size(qcls.par.phi_prior_std,1) > 1)
+                    sd = reshape(qcls.par.phi_prior_std(xn(imodel,:),:)',1,[]);
+                else
+                    sd = repmat(qcls.par.phi_prior_std, 1, qcls.par.kfreqs);
+                end
+                % log(beta) rides along as the last element of phi, so that
+                % CLS_jacobian differentiates against it with no further
+                % change and Kalman_update tracks it with the boundaries.
+                if (isfield(qcls.par,'fit_beta') && qcls.par.fit_beta)
+                    qcls.models(imodel).phi(end+1,1) = qcls.par.beta_prior_mu;
+                    sd = [sd qcls.par.beta_prior_std];
+                end
+                qcls.models(imodel).P = diag(sd.^2); %the covariance matrix of the posterior parameter distribution
             end
 
             % find the stimulus for the first trial
@@ -164,6 +194,17 @@ classdef qCLS <handle
             
 %             % inherent noise source for the random-walk of the parameters
             Q = qcls.par.diffusion*diag(diag(P));
+            fitb = isfield(qcls.par,'fit_beta') && qcls.par.fit_beta;
+            if (fitb)
+                % No random walk on the slope. Diffusion exists so the
+                % boundary estimates can follow a listener whose criterion
+                % drifts during a run; a slope has no such excuse, and
+                % letting it diffuse removes the only thing holding it to
+                % its prior. On realistic responses it then settles three to
+                % eight sigma low and makes the boundaries worse than a
+                % fixed slope does.
+                Q(end,end) = 0;
+            end
             P = P+Q;
         
             % Expected response and response variability
@@ -177,6 +218,16 @@ classdef qCLS <handle
             % Correction based on observation:
             phi = phi + K*(r-mu);
             P = P - K*H1*P;
+
+            if (fitb)
+                % Hold the slope inside the range the population shows. Two
+                % prior standard deviations is beta 0.18 to 0.61, which
+                % spans the 148 listeners of coeff_tenfrq_v2 from the 2nd to
+                % the 98th percentile.
+                lo = qcls.par.beta_prior_mu - 2*qcls.par.beta_prior_std;
+                hi = qcls.par.beta_prior_mu + 2*qcls.par.beta_prior_std;
+                phi(end) = min(max(phi(end), lo), hi);
+            end
             
             % liklihood
             l = zeros(size(mu));
