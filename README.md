@@ -30,18 +30,21 @@ responses, and better in 89 of them.
 The regressions in `cls_prior_hyper.mat` were fitted against thresholds in
 **dB SPL**, so dB HL has to have the RETSPL added, and which RETSPL depends on
 the transducer. On one audiogram the CU 5 prior at 250 Hz lands at 67.9 dB SPL
-under the legacy table and 55.4 under ER-3A inserts, **12.4 dB apart**, at the
+under the legacy table and 58.2 under ER-3A inserts, **9.7 dB apart**, at the
 frequency where the prior is most sensitive to threshold.
 
 Neither mistake fails loudly. `units` therefore has no default, and an
 unrecognized transducer name raises rather than falling back. Available:
-`legacy` (the default), `tdh39`, `tdh49`, `er3a`, `hda200`.
+`legacy` (the default) and `er3a`.
 
-> The non-legacy RETSPL values are nominal published figures, marked VERIFY
-> BEFORE CLINICAL USE in the source. Check them against ANSI S3.6 and against
-> local coupler measurements before selecting one. The same tables appear in
+> Only tables measured at BTNRH are offered. `er3a` is the table in
+> `clspf_demo.m` and `plot_cb.m`. Published figures for TDH-39, TDH-49/50 and
+> HDA200 were removed after the ER-3A row taken from that same source proved
+> 3.5 dB low at 250 Hz rising to 15.5 dB at 8 kHz against the measured values.
+> `legacy` is not ER-3A; it may be the Sennheiser HD 280 Pro circumaural
+> headphone also used here, but that is unconfirmed. The same tables appear in
 > `qcls_core.c` of `neeste/qCLS-web`; correcting one copy without the other
-> makes the two implementations disagree about the prior.
+> makes the two implementations disagree.
 
 ## Reading the result
 

@@ -51,17 +51,14 @@ function [mu, sd] = qCLS_audiogram_prior(thr, units, nfreqs, hypfile, transducer
     % 'legacy' is the table that used to be hardcoded here and is the
     % default, so behavior is unchanged unless a transducer is named.
     %
-    % VERIFY BEFORE CLINICAL USE. The other rows are nominal published
+    % Only tables measured at BTNRH are offered. Nominal published figures
     % values, supplied so the mechanism is usable, not as a substitute for
     % the calibration in force. They must match RETSPL_TABLE in qcls_core.c
     % of neeste/qCLS-web exactly, or the MATLAB and WebAssembly paths will
     % disagree about the prior.
     %          250   500   750  1000  1500  2000  3000  4000  6000  8000
     R.legacy = [30.0 19.0 12.0 10.0  9.0 15.0 15.5 13.0 13.0 14.0];
-    R.tdh39  = [25.5 11.5  8.0  7.0  6.5  9.0 10.0  9.5 15.5 13.0];
-    R.tdh49  = [26.5 13.5  8.5  7.5  7.5 11.0  9.5 10.5 13.5 13.0];
-    R.er3a   = [14.0  5.5  2.0  0.0  2.0  3.0  3.5  5.5  2.0  0.0];
-    R.hda200 = [30.5 18.0 17.0 16.5 16.0 16.0 14.0 16.0 21.0 15.5];
+    R.er3a   = [17.5  9.5  6.0  5.5  9.5 11.5 13.0 15.0 16.0 15.5];
 
     if (nargin < 5 || isempty(transducer)), transducer = 'legacy'; end
     transducer = lower(transducer);
