@@ -23,10 +23,12 @@ measure loudness growth over a wide range of frequencies.
 
 The main window of the graphical user interface will appear.
 
-> **Which app file.** The folder also contains `qCLS_App_new.mlapp`. Despite
-> its name that file is older, last changed in July 2024, and does **not**
-> include the audiogram features described below. `qCLS_App.mlapp` is the
-> current app. Earlier revisions of this manual named the `_new` file.
+> **If you were told to open `qCLS_App_new.mlapp`, that file has been removed.**
+> Despite its name it was the older of the two, last changed July 2024, and did
+> not include the audiogram features described below. Both apps exposed the
+> same set of functions, so nothing was lost by removing it. Editions of this
+> manual before August 2026, including the PDF, name the `_new` file; use
+> `qCLS_App.mlapp` instead.
 
 *Figure 1. Main graphical user interface of the qCLS app.*
 
