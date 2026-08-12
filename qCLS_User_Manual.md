@@ -1,6 +1,7 @@
 # qCLS User Manual
 
-*Source text for `qCLS_User_Manual.pdf`. Edit here, then regenerate the PDF.*
+*Revised 12 August 2026. Source text for `qCLS_User_Manual.pdf`;
+edit here, then regenerate.*
 
 qCLS is a categorical-loudness-scaling (CLS) test designed to efficiently
 measure loudness growth over a wide range of frequencies.
@@ -30,7 +31,8 @@ The main window of the graphical user interface will appear.
 > manual before August 2026, including the PDF, name the `_new` file; use
 > `qCLS_App.mlapp` instead.
 
-*Figure 1. Main graphical user interface of the qCLS app.*
+![Figure 1. Main graphical user interface of the qCLS app. The response
+categories shown here are the ones to use when instructing the participant.](manual_fig1_main_gui.jpg){ width=95% }
 
 ## Calibrate stimulus level (as needed)
 
@@ -136,7 +138,7 @@ response categories. The session completes after 100 stimuli.
 
 Results are saved automatically as MATLAB data files in the `data` folder.
 
-*Figure 2. The participant response window.*
+![Figure 2. The participant response window.](manual_fig2_response_window.jpg){ width=95% }
 
 ## Reading the result
 
