@@ -77,17 +77,18 @@ par = qCLS_setup();                                   % unchanged, as qCLS_confi
 **Units and transducer both matter, and neither fails visibly.** The
 regressions were fitted against thresholds in dB SPL, so dB HL must have the
 RETSPL added, and which RETSPL depends on the transducer. On one audiogram the
-lowest boundary at 250 Hz differs by about 12 dB between the default table and
-insert earphones. `units` therefore has no default, and an unrecognised
+lowest boundary at 250 Hz differs by about 10 dB between the default table and
+ER-3A insert earphones. `units` therefore has no default, and an unrecognised
 transducer name raises an error rather than falling back.
 
-Available transducers: `legacy` (the default), `tdh39`, `tdh49`, `er3a`,
-`hda200`.
+Available transducers: `legacy` (the default) and `er3a`.
 
-> The non-default RETSPL values are nominal published figures and have not been
-> verified against local calibration. Check them before selecting one. If in
-> doubt, leave the setting on `legacy` or omit the audiogram entirely rather
-> than guessing.
+> Only tables measured at BTNRH are offered: `legacy`, whose provenance is
+> unrecorded, and `er3a`. Published figures for other transducers were removed
+> after the ER-3A row from that source proved up to 15.5 dB low against the
+> measured values. The Sennheiser HD 280 Pro also used here is a monitoring
+> headphone with no standardised RETSPL and would have to be measured. If in
+> doubt, leave the setting on `legacy` or omit the audiogram.
 
 Conditioning on the audiogram is worth 0.396 dB, SE 0.116, t = 3.4, measured on
 148 listeners replaying recorded responses.
