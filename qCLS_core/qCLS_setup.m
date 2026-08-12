@@ -29,6 +29,15 @@ function par = qCLS_setup(audiogram, units, varargin)
 % listeners. The stock prior is [40 90 110] +/- 10 dB at every frequency, the
 % same for normal hearing and for a 70 dB loss.
 
+    transducer = '';
+    for k = 1:2:numel(varargin)
+        if (strcmpi(varargin{k}, 'transducer'))
+            transducer = varargin{k+1};
+            varargin(k:k+1) = [];
+            break;
+        end
+    end
+
     par = qCLS_config();
 
     if (nargin >= 1 && ~isempty(audiogram))
@@ -36,7 +45,8 @@ function par = qCLS_setup(audiogram, units, varargin)
             error('qCLS_setup:units', ...
                   'units must be given as ''hl'' or ''spl'' when an audiogram is supplied');
         end
-        [mu, sd] = qCLS_audiogram_prior(audiogram, units, par.Nfreqs);
+        % transducer, if given, is consumed here rather than written onto par
+        [mu, sd] = qCLS_audiogram_prior(audiogram, units, par.Nfreqs, [], transducer);
         par.phi_prior_mu  = mu;
         par.phi_prior_std = sd;
     end
